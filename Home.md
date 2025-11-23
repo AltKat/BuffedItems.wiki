@@ -59,4 +59,4 @@ To run this plugin, your server must meet these requirements:
 
 * **Discord Support:** [Join our Server](https://discord.gg/nxY3fc7xz9)
 * **Source Code:** [GitHub Repository](https://github.com/altkat/BuffedItems)
-* **Download:** [SpigotMC Resource Page](https://www.spigotmc.org/resources/129550/)
+* **Download:** [SpigotMC Resource Page](https://www.spigotmc.org/resources/129550/) | [GitHub Releases](https://github.com/altkat/BuffedItems/releases/)
