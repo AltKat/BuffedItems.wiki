@@ -17,18 +17,29 @@ BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and 
         * **Armor:** `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`
         * **Global:** `INVENTORY` (Applies if the item is anywhere in your inventory!)
 
-* **⚡ Active Abilities (Right-Click):**
-    * Execute **Commands** (Console or Player) when the item is used.
-    * Supports logic prefixes like `[delay]` and `[chance]` to create varied outcomes.
-    * Includes a built-in **Cooldown** system with visual feedback (BossBar, ActionBar, Title).
+* **⚡ Active Abilities & Scripting:**
+    * Turn items into wands or consumables with **Right-Click** actions.
+    * **Advanced Scripting:** Use logic prefixes like `[delay]`, `[chance]`, and `[else]` to create complex mechanics (e.g., gambling items or spells that can backfire).
+    * Built-in **Cooldowns** with visual feedback (BossBar, ActionBar, Title).
+
+* **🔐 3-Layer Permission System:**
+    * Control exactly who can use what.
+    * **Main Permission:** Required to hold/use the item.
+    * **Active Permission:** Required specifically for the Right-Click ability.
+    * **Passive Permission:** Required specifically to get the stats/effects.
 
 * **💎 Cost & Requirement System:**
-    * Set strict requirements to use items or abilities.
+    * Set strict requirements to use items or upgrades.
     * Supports: **Money (Vault)**, **CoinsEngine**, **Experience**, **Health**, **Hunger**, **Vanilla Items**, and **Custom BuffedItems**.
 
 * **🆙 Upgrade Station:**
-    * Create progression paths for your items (e.g., *Iron Sword Lvl 1* -> *Iron Sword Lvl 2*).
-    * Configure success rates, ingredients, and failure risks via the `/bi upgrade` menu.
+    * Create progression paths (e.g., *Iron Sword Lvl 1* -> *Iron Sword Lvl 2*).
+    * Configure **Success Rates** and **Risk Factors** (Lose item on fail, keep item but lose ingredients, etc.).
+
+* **🚩 Item Flags & Protections:**
+    * Create **Soulbound** items (`PREVENT_DEATH_DROP`) that stay with players when they die.
+    * Create **Cursed** items (`LOST_ON_DEATH`) that vanish permanently on death.
+    * Prevent dropping, placing, or crafting with specific items.
 
 * **✨ Smart Validation:**
     * The plugin includes a strict validation system.
@@ -37,13 +48,12 @@ BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and 
 * **🎨 Customization:**
     * Full **HEX Color** support for names and lore.
     * **Custom Model Data** support (works with resource packs, **ItemsAdder**, or **Nexo**).
-    * Toggleable Item Flags (Unbreakable, Hide Attributes, Prevent Drop, etc.).
 
 ## 📋 Requirements
 
 To run this plugin, your server must meet these requirements:
 
-* **Server Software:** You **should** use **Paper**, Purpur, Pufferfish, or any other paper based software.
+* **Server Software:** You **should** use **Paper**, Purpur, Pufferfish, or any paper based software.
 * **Minecraft Version:** 1.21 or newer.
 * **Java Version:** Java 17 or newer.
 
@@ -59,4 +69,4 @@ To run this plugin, your server must meet these requirements:
 
 * **Discord Support:** [Join our Server](https://discord.gg/nxY3fc7xz9)
 * **Source Code:** [GitHub Repository](https://github.com/altkat/BuffedItems)
-* **Download:** [SpigotMC Resource Page](https://www.spigotmc.org/resources/129550/) | [GitHub Releases](https://github.com/altkat/BuffedItems/releases/)
+* **Download:** [SpigotMC Resource Page](https://www.spigotmc.org/resources/129550/)
