@@ -60,10 +60,3 @@ If you are a developer, you can hook into BuffedItems to check custom items or c
 
 ### Maven Dependency
 *(Coming soon)*
-
-### Accessing the API
-First, get the plugin instance:
-```java
-import io.github.altkat.BuffedItems.BuffedItems;
-
-BuffedItems api = BuffedItems.getPlugin(BuffedItems.class);
