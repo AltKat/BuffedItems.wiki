@@ -20,6 +20,8 @@ You can also use the shorter aliases:
 | `/bi list` | Lists all loaded items. Shows a **green check (✓)** for valid items and a **red cross (✗)** for items with errors. | `buffeditems.command.list` |
 | `/bi upgrade` | Opens the **Upgrade Station** menu manually. Useful for allowing players to access upgrades remotely. | `buffeditems.command.upgrade` |
 | `/bi reload` | Reloads `config.yml`, `items.yml`, and `upgrades.yml` from the disk. Use this if you edited files manually. | `buffeditems.command.reload` |
+| `/bi update` | Checks GitHub for the latest version of the plugin. | `buffeditems.command.update` |
+| `/bi wiki` | Prints the link to this Wiki in the chat. | `buffeditems.command.wiki` |
 
 ---
 
@@ -40,18 +42,27 @@ BuffedItems features a unique **3-Layer Permission System** for individual items
 This allows you to create items that everyone can hold, but only VIPs can use active abilities for, or vice versa.
 
 ### 1. Main Permission
+* **Config Key:** `permission`
 * **What it does:** This is the base permission for the item.
-* **Behavior:** If set, the player needs this permission to benefit from the item at all.
+* **Behavior:** If set, the player needs this permission to use or benefit from the item at all.
 * **Example:** `my.custom.sword`
 
 ### 2. Active Permission (Override)
+* **Config Key:** `active_permission`
 * **What it does:** Controls **Active Abilities** (Right-Click actions).
-* **Behavior:** If set, it overrides the Main Permission for right-clicking.
+* **Behavior:** * If set to a permission (e.g., `sword.skill`), the player **MUST** have this specific permission to use the Right-Click ability.
+    * If set to `NONE` (default), it inherits the **Main Permission**.
 * **Use Case:** A player can hold the item and get stats, but cannot use the special ability without this permission.
 
 ### 3. Passive Permission (Override)
+* **Config Key:** `passive_permission`
 * **What it does:** Controls **Passive Effects** (Potion effects, Attributes).
-* **Behavior:** If set, it overrides the Main Permission for stats.
-* **Use Case:** A player can use the item's ability, but the stats (e.g., +Health) only apply if they have this permission.
+* **Behavior:**
+    * If set to a permission (e.g., `sword.stats`), the player **MUST** have this specific permission to receive the stats (Health, Speed, etc.).
+    * If set to `NONE` (default), it inherits the **Main Permission**.
+* **Use Case:** A player can use the item's ability, but the stats (e.g., +Health) only apply if they have the VIP rank.
 
-> **Note:** If you leave Active or Passive permissions as `NONE`, they will simply inherit the **Main Permission**.
+### 📝 Logic Summary
+1. Does the specific mode (Active/Passive) have a permission set?
+    * **YES:** Check that permission. (Ignore Main Permission).
+    * **NO:** Check the **Main Permission**.

@@ -1,62 +1,81 @@
-# Integrations & API
+# Integrations
 
-BuffedItems works perfectly on its own, but it becomes even more powerful when combined with other plugins. Here is how to set up integrations.
+BuffedItems works perfectly on its own, but it becomes even more powerful when combined with other plugins.
 
 ## 🔌 PlaceholderAPI (PAPI)
 
-This allows you to use dynamic variables in your items and messages.
+Support for PlaceholderAPI allows you to use dynamic variables in your items and messages.
 
-* **Where can I use placeholders?**
-    * Item Display Name & Lore (Parsed when the item is given/created).
-    * Active Ability Messages (Chat, Title, Action Bar, Boss Bar).
-    * Active Commands.
-
-* **Examples:**
-    * `%player_name%` - Shows the player's name.
-    * `%vault_eco_balance%` - Shows the player's money.
-    * `%server_online%` - Shows online player count.
-
-> **Note:** Placeholders in the **Lore** are static. They do not update automatically while the item is in the inventory. They are set to the values at the moment the item is crafted or given.
+### Supported Locations
+You can use placeholders (e.g., `%player_name%`, `%vault_eco_balance%`) in:
+1.  **Item Display Names & Lore:**
+    * *Note:* These are parsed **once** when the item is crafted or given. They do not update automatically in the inventory (to prevent lag).
+    * *Example:* "Sword of %player_name%" becomes "Sword of AltKat".
+2.  **Active Ability Messages:**
+    * Chat, Title, Action Bar, and Boss Bar messages support live placeholders.
+3.  **Active Commands:**
+    * You can use placeholders in console/player commands (e.g., `give %player_name% diamond`).
 
 ---
 
 ## 💰 Economy Integrations
 
-You can require players to pay money or custom currencies to use items or upgrades.
+You can require players to pay money or custom currencies to use items or upgrade them.
 
 ### 1. Vault (Economy)
 * **Requirement:** Vault + An Economy Plugin (EssentialsX, CMI, etc.).
-* **Usage:** Use the `MONEY` cost type in the editor.
+* **Usage:** Select the `MONEY` cost type in the Usage Costs or Upgrade Ingredients menu.
 
 ### 2. CoinsEngine (Custom Currencies)
-* **Requirement:** CoinsEngine plugin.
-* **Usage:** Use the `COINSENGINE` cost type in the editor.
-* **Configuration:** You will need the **Currency ID** (e.g., `mob_coins`) from CoinsEngine.
+* **Requirement:** [CoinsEngine](https://www.spigotmc.org/resources/84121/) plugin.
+* **Usage:** Select the `COINSENGINE` cost type.
+* **Setup:** You will need to provide the **Currency ID** (e.g., `mob_coins`) defined in your CoinsEngine config.
 
 ---
 
 ## 🎨 Resource Pack Plugins (ItemsAdder & Nexo)
 
-BuffedItems has native support for **ItemsAdder** and **Nexo**. You don't need to look up magic numbers for Custom Model Data manually; just tell BuffedItems which custom item you want to mimic.
+BuffedItems has **native support** for custom textured items from ItemsAdder and Nexo. You do not need to manually look up integer IDs.
 
 ### How to use it:
-In the Item Editor (`/bi menu` -> Edit -> **Model Data**), you can type special formats instead of numbers.
+In the Item Editor (`/bi menu` -> Edit -> **Model Data**), you can type special formats instead of raw numbers.
 
 | Plugin | Format | Example |
 | :--- | :--- | :--- |
-| **ItemsAdder** | `itemsadder:item_id` | `itemsadder:firesword_sword` |
-| **Nexo** | `nexo:item_id` | `nexo:forest_sword` |
+| **ItemsAdder** | `itemsadder:namespace:item_id` | `itemsadder:my_pack:ruby_sword` |
+| **Nexo** | `nexo:item_id` | `nexo:viking_helmet` |
 
-**What happens?**
-BuffedItems will automatically find the correct `CustomModelData` integer from that plugin and apply it to your BuffedItem.
+### How it works?
+The plugin automatically looks up the `CustomModelData` integer assigned to that ID by the respective plugin and applies it to your BuffedItem.
 
-> **Important:** This only applies the **Texture/Model**. It does not copy the stats or behaviors of the ItemsAdder/Nexo item. You must configure the stats in BuffedItems.
+> **⚠️ Important:** This integration only copies the **Texture/Model** (Visuals). It does not copy the stats, abilities, or behaviors of the ItemsAdder/Nexo item. You must configure the stats within BuffedItems.
 
 ---
 
 ## 👨‍💻 Developer API
 
-If you are a developer, you can hook into BuffedItems to check custom items or cooldowns.
+BuffedItems provides access to its internal managers for developers who want to hook into the system.
+
+### Accessing the API
+You can access the main instance and managers via the `BuffedItems` class.
+
+```java
+
+// Get the main instance
+BuffedItems plugin = BuffedItems.getPlugin(BuffedItems.class);
+
+// Access Managers
+ItemManager itemManager = plugin.getItemManager();
+BuffedItem item = itemManager.getBuffedItem("my_custom_sword");
+
+if (item != null) {
+    // Do something with the item data
+}
+```
 
 ### Maven Dependency
-*(Coming soon)*
+
+(Artifact details coming soon)
+
+## 💡 Missing an Integration?
+Do you need support for a specific plugin? Feel free to request it on our [Discord Server](https://discord.gg/nxY3fc7xz9)! We are always open to suggestions.

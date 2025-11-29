@@ -52,6 +52,8 @@ active-items:
     success: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
     cooldown: "ENTITY_VILLAGER_NO;1.0;1.0"
     cost-fail: "BLOCK_NOTE_BLOCK_HARP;1.0;0.5"
+    depletion: "ENTITY_ITEM_BREAK;1.0;1.0"
+    depleted-try: "BLOCK_DISPENSER_FAIL;1.0;1.2"
 ```
 
 ## ⚔️ items.yml
@@ -65,7 +67,7 @@ items:
   # UNIQUE ITEM ID (Use this in /bi give)
   god_slayer_sword:
     # BASIC SETTINGS
-    display_name: "&#FF0000God Slayer"
+    display_name: "&#FF0000Human Slayer"
     material: NETHERITE_SWORD
     lore:
       - "&7A sword forged in chaos."
@@ -81,8 +83,8 @@ items:
     # permission: Required to use the item at all.
     # active_permission: Override required specifically for Right-Click ability.
     # passive_permission: Override required specifically for Passive Stats.
-    permission: "my.server.godslayer"
-    active_permission: "my.server.godslayer.active"
+    permission: "my.server.humanslayer"
+    active_permission: "my.server.humanslayer.active"
     passive_permission: "NONE"
 
     # ENCHANTMENTS
@@ -110,7 +112,8 @@ items:
       HIDE_UNBREAKABLE: true        # Hides "Unbreakable" text
       HIDE_ADDITIONAL_TOOLTIP: true # Hides potion/map details
 
-    # PASSIVE EFFECTS (Permanent stats/potions)
+    # --- PASSIVE EFFECTS ---
+    # Permanent stats based on where the item is held/worn.
     # Slots: MAIN_HAND, OFF_HAND, HELMET, CHESTPLATE, LEGGINGS, BOOTS, INVENTORY
     effects:
       MAIN_HAND:
@@ -127,6 +130,14 @@ items:
       enabled: true
       cooldown: 30                  # Seconds
       duration: 10                  # Seconds (For active effects below)
+
+      # USAGE LIMIT (Custom Durability)
+      usage-limit:
+        max-usage: 50               # Total uses (-1 for unlimited)
+        action: TRANSFORM           # Options: DESTROY, DISABLE, TRANSFORM
+        transform-item: "empty_sword" # Required if action is TRANSFORM
+        commands:                   # Run when depleted
+          - "[sound] ENTITY_ITEM_BREAK;1;1"
       
       # COMMANDS
       # Supports prefixes: [console], [chance:X], [delay:X], [else]
@@ -175,6 +186,8 @@ items:
         success: "ENTITY_LIGHTNING_BOLT_THUNDER;1.0;1.0"
         cooldown: "BLOCK_FIRE_EXTINGUISH;1.0;1.0"
         cost-fail: "ENTITY_VILLAGER_NO;1.0;1.0"
+        depletion: "ENTITY_ITEM_BREAK;1.0;1.0"
+        depleted-try: "BLOCK_DISPENSER_FAIL;1.0;1.2"
 ```
 
 ## 🔨 upgrades.yml

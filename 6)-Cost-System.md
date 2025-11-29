@@ -1,67 +1,74 @@
 # Cost System
 
-BuffedItems features a flexible **Cost System**. You can set requirements for:
-1.  **Active Abilities:** Using an item (Right-Click).
-2.  **Upgrades:** Crafting a better version of an item.
+BuffedItems features a robust **Cost System** that integrates with both vanilla mechanics and external economy plugins. You can set requirements for:
 
-If a player cannot afford the cost, the action is blocked, and they receive a warning message.
+1.  **Active Abilities:** Using an item's special ability (Right-Click).
+2.  **Upgrades:** Crafting a better version of an item at the Upgrade Station.
+
+If a player cannot afford the cost, the action is blocked, a failure sound plays (`BLOCK_NOTE_BLOCK_HARP`), and they receive a customized warning message.
 
 ## 🎮 Managing Costs In-Game
 
-You don't need to edit config files. You can manage costs directly via the GUI.
+You don't need to touch config files. You can add and edit costs directly via the GUI.
 
 1.  **For Active Abilities:**
-    * Go to `/bi menu` -> Edit Item -> **Active Abilities** -> **Usage Costs**.
+    * `/bi menu` -> Edit Item -> **Active Abilities** -> **Usage Costs**.
 2.  **For Upgrades:**
-    * Go to `/bi menu` -> **Configure Upgrades** -> Edit Recipe -> **Ingredients**.
+    * `/bi menu` -> **Configure Upgrades** -> Edit Recipe -> **Ingredients**.
 
 ---
 
 ## 💲 Supported Cost Types
 
-Here is a list of all requirements you can set.
+Below is the complete list of requirements you can enforce.
 
-| Cost Type | Description | Requirement |
-| :--- | :--- | :--- |
-| **MONEY** | Withdraws money from the player's balance. | Requires **Vault** + Economy Plugin. |
-| **EXPERIENCE** | Takes raw **XP Points**. | None. |
-| **LEVEL** | Takes **XP Levels**. | None. |
-| **HUNGER** | Reduces the food bar (20 = Full Bar). | None. |
-| **HEALTH** | Damages the player (2 Points = 1 Heart). *Safe Check: The plugin prevents usage if it would kill the player.* | None. |
-| **ITEM** | Requires a specific **Vanilla Item** (e.g., 5 Diamonds). | None. |
-| **BUFFED_ITEM** | Requires another **Custom Item** made with this plugin. | None. |
-| **COINSENGINE** | Withdraws a custom currency. | Requires **CoinsEngine** plugin. |
+| Cost Type | Description | Input Format (Chat) | Requirement |
+| :--- | :--- | :--- | :--- |
+| **MONEY** | Withdraws money from the player's balance. | `500` (Amount) | **Vault** + Economy Plugin |
+| **COINSENGINE** | Withdraws a specific custom currency. | `100;mob_coins` (Amount;CurrencyID) | **CoinsEngine** Plugin |
+| **ITEM** | Requires a specific **Vanilla Item**. | `5;DIAMOND` (Amount;Material) | None |
+| **BUFFED_ITEM** | Requires another **Custom BuffedItem**. | `1;magic_stone` (Amount;ItemID) | None |
+| **EXPERIENCE** | Takes raw **XP Points**. | `100` (Points) | None |
+| **LEVEL** | Takes full **XP Levels**. | `5` (Levels) | None |
+| **HUNGER** | Reduces food saturation (20 = Full Bar). | `4` (Drumsticks) | None |
+| **HEALTH** | Damages the player (2.0 = 1 Heart). | `6.0` (Hearts) | None |
+
+### 💡 Specific Details
+
+* **Buffed Item Cost:** This checks the specialized `buffeditem_id` NBT tag. Players cannot bypass this by renaming a vanilla item.
+* **Health Safety:** The plugin performs a "Safe Check" for health costs. If paying the health cost would kill the player, the action is blocked instead of killing them.
+* **CoinsEngine Default:** If you just type a number for `COINSENGINE` without a currency ID, it defaults to the main currency (`coins`).
 
 ---
 
 ## ⚙️ Configuration Examples
 
-While the GUI is recommended, you can also configure costs manually in `items.yml` or `upgrades.yml`.
+While the GUI is recommended, here is how costs are structured in `items.yml` or `upgrades.yml`.
 
-### 1. Money & XP Cost
-*Simple cost for a magic wand.*
+### 1. Hybrid Economy (Money + XP)
+*Requires $100 and 1 XP Level.*
 ```yaml
 costs:
   - type: MONEY
     amount: 100.0
-    message: "&cYou need $100 to cast this spell!"
+    message: "&cYou need $100 to use this!"
   - type: LEVEL
     amount: 1
 ```
-### 2. Item Ingredients (Crafting Style)
-*Requires 5 Diamonds and 1 Custom "Magic Stone".*
+### 2. Crafting Ingredient (Vanilla + Custom)
+*Requires 5 Diamonds and 1 Custom "Magic Core".*
 ```yaml
 costs:
   - type: ITEM
     material: DIAMOND
     amount: 5
   - type: BUFFED_ITEM
-    item_id: "magic_stone"
+    item_id: "magic_core"
     amount: 1
-    message: "&cYou are missing a Magic Stone!"
+    message: "&cYou are missing the Magic Core!"
 ```
-### 3. Sacrificial Cost (Health & Hunger)
-*Uses life force to power the item.*
+### 3. Blood Magic (Health + Hunger)
+*Sacrifice life force to cast a spell.*
 ```yaml
 costs:
   - type: HEALTH
@@ -69,31 +76,30 @@ costs:
   - type: HUNGER
     amount: 2    # 1 Food Drumstick
 ```
-### 4. CoinsEngine Currency
-*Uses a specific currency ID from CoinsEngine.*
+### 4. Custom Currency (CoinsEngine)
+*Withdraws 50 'Mob Coins'.*
 ```yaml
 costs:
   - type: COINSENGINE
     currency_id: "mob_coins"
-    amount: 50
+    amount: 50.0
 ```
 
-## ❌ Failure Messages
+### ❌ Failure Messages
+Every cost has a "Failure Message" sent to the player if they can't afford it.
 
-Every cost has a "Failure Message".
+* **Default**: Defined globally in config.yml (e.g., active-items.costs.messages.money).
+* **Custom**: You can override this per item in the editor.
 
-- Default: Defined in config.yml (Global).
+**Placeholders**
+You can use these placeholders in your custom failure messages:
 
-- Custom: You can override it per item in the editor.
+* `{amount}` - The required amount.
 
-Placeholders in Messages:
+* `{material}` - The item type (for ITEM cost).
 
-- {amount} - The required amount.
+* `{item_name}` - The display name of the required BuffedItem.
 
-- {material} - The item type (for ITEM cost).
+* `{currency_name}` - The display name of the CoinsEngine currency.
 
-- {item_name} - The custom item name (for BUFFED_ITEM cost).
-
-- {currency_name} - The currency name (for COINSENGINE cost).
-
-Example: `"&cYou need {amount}x {material} to upgrade this!" Output: "You need 5x DIAMOND to upgrade this!"`
+* **PlaceholderAPI** is also fully supported here!

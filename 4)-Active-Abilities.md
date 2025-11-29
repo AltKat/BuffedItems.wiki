@@ -2,9 +2,9 @@
 
 Active Abilities allow players to **Right-Click** their custom items to trigger special actions. This turns simple items into magic wands, consumables, or powerful artifacts.
 
-## ⚙️ How to Enable Active Mode
+## ⚙️ Enabling Active Mode
 
-By default, items are "Passive Only". To enable abilities:
+By default, items are "Passive Only". To enable active abilities:
 
 1. Open the Item Editor (`/bi menu`).
 2. Click the **Clock** icon (`Active Abilities`).
@@ -12,72 +12,89 @@ By default, items are "Passive Only". To enable abilities:
 
 ---
 
-## ⏱️ Core Settings
+## ⏱️ Timers & Cooldowns
 
-Inside the **Active Abilities** menu, you need to configure two main timers:
+Manage how often the item can be used.
 
-### 1. Cooldown
-* **What is it?** The time (in seconds) a player must wait before using the item again.
-* **Visuals:** The plugin automatically handles cooldown countdowns (see Visual Feedback below).
-
-### 2. Effect Duration
-* **What is it?** If your item gives temporary stats (like `Strength II` for 5 seconds), this setting controls how long they last.
-* **Note:** This does not affect commands (commands run instantly). It only affects **Active Potion Effects** and **Active Attributes**.
+| Setting | Description |
+| :--- | :--- |
+| **Cooldown** | The time (in seconds) a player must wait before using the item again. |
+| **Effect Duration** | Controls how long **Temporary Effects** (Potions/Attributes) last. *Does not affect commands.* |
 
 ---
 
-## 🎨 Visual Feedback (Cooldowns)
+## 🔋 Usage Limits (Custom Durability)
 
-When an item is on cooldown, the player needs to know when it will be ready. BuffedItems provides 4 visual indicators. You can enable/disable them individually in the **Visual Settings** menu (`Painting` icon).
+You can limit how many times an item's ability can be used before it depletes. This works independently of vanilla durability.
 
-| Visual Type | Description | Customizable? |
+### 1. Max Usage
+Set the total number of charges (e.g., `50`). Set to `-1` for unlimited uses.
+
+### 2. Depletion Actions
+What happens when the usage reaches 0?
+
+| Action | Result | Use Case |
 | :--- | :--- | :--- |
-| **💬 Chat** | Sends a message: *"You must wait X seconds."* | ✅ Yes, fully editable message. |
-| **📺 Title** | Shows a big title on screen with the remaining time. | ✅ Yes, supports Title & Subtitle. |
-| **➖ Action Bar** | Shows a compact timer just above the hotbar. | ✅ Yes. |
-| **👿 Boss Bar** | Shows a progress bar at the top of the screen that drains as the cooldown passes. | ✅ **Highly Customizable!** |
+| **DISABLE** | The item remains in the inventory, but the ability **stops working**. | Rechargable batteries, empty wands. |
+| **DESTROY** | The item is removed from the inventory. | Consumables, one-time scrolls. |
+| **TRANSFORM** | The item is instantly replaced by another BuffedItem. | *Charged Staff* -> *Empty Staff*. |
+
+> **Note:** For `TRANSFORM`, you must specify the **Target Item ID** in the usage menu.
+
+### 3. Dynamic Lore & Messages
+The plugin automatically updates the item's lore to show remaining uses.
+
+* **Usage Lore:** The line shown while the item has charges (e.g., `Charges: {remaining_uses}/{total_uses}`).
+* **Depleted Lore:** The line shown when it reaches 0 (e.g., `&c[EMPTY]`).
+* **Depletion Notification:** Message sent to chat at the exact moment it breaks/depletes.
+* **Denial Message:** Message sent if a player tries to click an empty item.
+
+---
+
+## 🎨 Visual Feedback
+
+When an item is on cooldown, the player needs to know when it will be ready. You can toggle these indicators in the **Visual Settings** menu (`Painting` icon).
+
+| Visual | Description |
+| :--- | :--- |
+| **💬 Chat** | Sends a message: *"You must wait X seconds."* |
+| **📺 Title** | Shows a big title/subtitle on screen. |
+| **➖ Action Bar** | Shows a compact timer above the hotbar (`Cooldown: 3.5s`). |
+| **👿 Boss Bar** | Shows a progress bar at the top of the screen. |
 
 ### Boss Bar Customization
-You can change the Boss Bar style to match your item's theme:
+Match the bar to your item's theme:
 * **Color:** `RED`, `BLUE`, `GREEN`, `PINK`, `PURPLE`, `YELLOW`, `WHITE`.
-* **Style:** `SOLID` (Continuous bar), `SEGMENTED_6`, `SEGMENTED_10`, etc.
+* **Style:** `SOLID`, `SEGMENTED_6`, `SEGMENTED_10`, `SEGMENTED_12`, `SEGMENTED_20`.
 
 ---
 
 ## 🔊 Sound Effects
 
-Audio cues are crucial for game feel. You can configure sounds for specific events in the **Sound Settings** menu (`Jukebox` icon).
+Configure audio cues in the **Sound Settings** menu (`Jukebox` icon).
 
-| Event | When it plays... | Default Sound |
+| Event | Trigger | Default Sound |
 | :--- | :--- | :--- |
-| **✅ Success** | When the item is used successfully. | `ENTITY_EXPERIENCE_ORB_PICKUP` |
-| **⏳ Cooldown** | When clicking while on cooldown. | `ENTITY_VILLAGER_NO` |
-| **❌ Cost Fail** | When the player can't afford the cost (money/mana). | `BLOCK_NOTE_BLOCK_HARP` |
-
-### Using Custom Sounds
-You can use vanilla sounds (e.g., `ENTITY_GENERIC_EXPLODE`) or custom sounds from your **Resource Pack**.
-* **Format:** `SOUND_NAME;VOLUME;PITCH`
-* **Example:** `custom:magic_wand_cast;1.0;1.5`
+| **✅ Success** | Ability used successfully. | `ENTITY_EXPERIENCE_ORB_PICKUP` |
+| **⏳ Cooldown** | Clicked while on cooldown. | `ENTITY_VILLAGER_NO` |
+| **❌ Cost Fail** | Player couldn't afford the cost. | `BLOCK_NOTE_BLOCK_HARP` |
+| **💥 Depletion** | Item ran out of charges/broke. | `ENTITY_ITEM_BREAK` |
+| **🚫 Depleted Try** | Clicked an empty/disabled item. | `BLOCK_DISPENSER_FAIL` |
 
 ---
 
 ## ⚡ Temporary Effects
 
-Unlike Passive Effects (which are permanent), Active Effects are temporary.
+Unlike Passive Effects (which are permanent), these apply only for the **Effect Duration** when the item is used.
 
-* **Potion Effects:** Apply `SPEED`, `REGENERATION`, etc., for the duration set in **Effect Duration**.
-* **Attributes:** Give temporary stats like `+50 Attack Damage` for a short burst.
-
-> **Tip:** Use this to create "Ultimate Abilities" or temporary power-ups!
+* **Potion Effects:** Give `SPEED`, `REGENERATION`, etc. for X seconds.
+* **Attributes:** Give a temporary stat boost (e.g., `+50 Attack Damage` for 5 seconds).
 
 ---
 
-## 🎮 Commands (Brief Overview)
+## 🎮 Scripting & Costs
 
-The most powerful part of Active Abilities is the **Command System**. You can execute console or player commands when the item is used.
+The true power of Active Items lies in Commands and Costs.
 
-* Run as **Console** (Admin commands).
-* Add **Delays** (Wait 2 seconds, then strike lightning).
-* Add **Chances** (50% chance to succeed).
-
-*(For a full guide on scripting commands, see the next page: [Active Commands Scripting](active-commands-scripting))*
+* **[Scripting Guide](active-commands-scripting):** Learn how to use `[chance]`, `[delay]`, and `[console]` to run commands.
+* **[Cost System](cost-system):** Learn how to require Money, XP, Health, or Items to use the ability.

@@ -1,59 +1,67 @@
 # Welcome to BuffedItems Wiki!
 
-**BuffedItems** is a plugin designed to enhance standard Minecraft items by attaching permanent effects, attributes, and command-based abilities.
+**BuffedItems** is a powerful item engine designed to enhance standard Minecraft items by attaching permanent effects, persistent attributes, and scripted abilities.
 
-It provides a comprehensive **In-Game GUI Editor**. You can create, manage, and fix your custom items entirely inside the game without editing configuration files manually. It stays true to vanilla mechanics while allowing you to create unique gear, consumables, or functional tools.
+It features a comprehensive **In-Game GUI Editor**, allowing you to create, manage, and fix your custom items entirely inside the game without editing configuration files manually. It stays true to vanilla mechanics while enabling you to create unique RPG gear, magic wands, consumables, or functional tools.
 
 ## 🌟 What does it do?
 
-BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and "buff" it with additional properties.
+BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and "buff" it with sophisticated properties, creating items that feel alive and dynamic.
 
 ### Key Features
 
 * **🛡️ Passive Stats & Effects:**
     * Apply permanent **Potion Effects** (e.g., Speed, Night Vision) or **Attribute Modifiers** (e.g., +Max Health, +Attack Damage).
-    * Effects apply automatically based on the slot:
+    * Effects are slot-sensitive and apply automatically:
         * **Hands:** `MAIN_HAND`, `OFF_HAND`
         * **Armor:** `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`
         * **Global:** `INVENTORY` (Applies if the item is anywhere in your inventory!)
 
 * **⚡ Active Abilities & Scripting:**
-    * Turn items into wands or consumables with **Right-Click** actions.
-    * **Advanced Scripting:** Use logic prefixes like `[delay]`, `[chance]`, and `[else]` to create complex mechanics (e.g., gambling items or spells that can backfire).
-    * Built-in **Cooldowns** with visual feedback (BossBar, ActionBar, Title).
+    * Turn items into functional tools or spells with **Right-Click** actions.
+    * **Advanced Scripting:** Use logic prefixes like `[delay]`, `[chance]`, and `[else]` to create complex mechanics (e.g., RNG-based gambling items or spells that can backfire).
+    * **Visual Feedback:** Built-in Cooldowns with BossBar, ActionBar, and Title indicators.
+
+* **🔄 Live Item Updates:**
+    * Never worry about "legacy" items breaking your game.
+    * If you edit an item (e.g., nerf damage or change lore), all existing items in players' inventories will **automatically update** to the new stats the moment they are used or clicked.
+
+* **🔋 Smart Usage Limits (Custom Durability):**
+    * Create items with a specific number of uses independent of vanilla durability.
+    * **Depletion Actions:** Configure what happens when an item runs out of uses:
+        * **DESTROY:** The item disappears.
+        * **DISABLE:** The item remains but its ability stops working.
+        * **TRANSFORM:** The item morphs into another item (e.g., *Charged Staff* -> *Empty Staff*).
 
 * **🔐 3-Layer Permission System:**
     * Control exactly who can use what.
-    * **Main Permission:** Required to hold/use the item.
+    * **Main Permission:** Required to hold/benefit from the item.
     * **Active Permission:** Required specifically for the Right-Click ability.
-    * **Passive Permission:** Required specifically to get the stats/effects.
+    * **Passive Permission:** Required specifically to gain the passive stats/effects.
 
 * **💎 Cost & Requirement System:**
     * Set strict requirements to use items or upgrades.
-    * Supports: **Money (Vault)**, **CoinsEngine**, **Experience**, **Health**, **Hunger**, **Vanilla Items**, and **Custom BuffedItems**.
+    * Supports: **Money (Vault)**, **CoinsEngine**, **Experience**, **Levels**, **Health**, **Hunger**, **Vanilla Items**, and **Custom BuffedItems**.
 
 * **🆙 Upgrade Station:**
     * Create progression paths (e.g., *Iron Sword Lvl 1* -> *Iron Sword Lvl 2*).
     * Configure **Success Rates** and **Risk Factors** (Lose item on fail, keep item but lose ingredients, etc.).
 
 * **🚩 Item Flags & Protections:**
-    * Create **Soulbound** items (`PREVENT_DEATH_DROP`) that stay with players when they die.
-    * Create **Cursed** items (`LOST_ON_DEATH`) that vanish permanently on death.
-    * Prevent dropping, placing, or crafting with specific items.
-
-* **✨ Smart Validation:**
-    * The plugin includes a strict validation system.
-    * It checks for typos, negative values, or invalid IDs automatically, preventing errors from breaking the plugin.
+    * **Soulbound:** Keep items on death (`PREVENT_DEATH_DROP`).
+    * **Cursed:** Items vanish permanently on death (`LOST_ON_DEATH`).
+    * **Restrictions:** Prevent dropping, placing, crafting, or modifying items in Anvils/Smithing Tables.
+    * **Visuals:** Hide specific vanilla tooltips like Armor Trims, Attributes, or Enchants.
 
 * **🎨 Customization:**
-    * Full **HEX Color** support for names and lore.
-    * **Custom Model Data** support (works with resource packs, **ItemsAdder**, or **Nexo**).
+    * Full **HEX Color** support for names and lore (`&#RRGGBB`).
+    * **Custom Model Data** support (Native support for **ItemsAdder** and **Nexo** IDs).
 
 ## 📋 Requirements
 
 To run this plugin, your server must meet these requirements:
 
-* **Server Software:** You **should** use **Paper**, Purpur, Pufferfish, or any paper based software.
+* **Server Software:** You **must** use **Paper**, Purpur, Pufferfish, or any Paper-based fork. (Spigot is not supported due to API limitations).
 * **Minecraft Version:** 1.21 or newer.
 * **Java Version:** Java 17 or newer.
 
