@@ -42,7 +42,7 @@ In the Item Editor (`/bi menu` -> Edit -> **Model Data**), you can type special 
 
 | Plugin | Format | Example |
 | :--- | :--- | :--- |
-| **ItemsAdder** | `itemsadder:namespace:item_id` | `itemsadder:my_pack:ruby_sword` |
+| **ItemsAdder** | `itemsadder:item_id` | `itemsadder:ruby_sword` |
 | **Nexo** | `nexo:item_id` | `nexo:viking_helmet` |
 
 ### How it works?
