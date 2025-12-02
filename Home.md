@@ -22,6 +22,11 @@ BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and 
     * **Advanced Scripting:** Use logic prefixes like `[delay]`, `[chance]`, and `[else]` to create complex mechanics (e.g., RNG-based gambling items or spells that can backfire).
     * **Visual Feedback:** Built-in Cooldowns with BossBar, ActionBar, and Title indicators.
 
+* **🆕 Item Set Bonuses:**
+    * Create RPG-style armor sets by grouping your custom items.
+    * **Tiered Bonuses:** Grant effects based on how many pieces the player has equipped (e.g., "2 Pieces: Speed I", "4 Pieces: +10 Health").
+    * **Smart Detection:** Automatically distinguishes between armor (must be worn) and tools (must be held).
+
 * **🔄 Live Item Updates:**
     * Never worry about "legacy" items breaking your game.
     * If you edit an item (e.g., nerf damage or change lore), all existing items in players' inventories will **automatically update** to the new stats the moment they are used or clicked.
