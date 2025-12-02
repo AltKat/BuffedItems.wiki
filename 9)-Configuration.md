@@ -190,6 +190,39 @@ items:
         depleted-try: "BLOCK_DISPENSER_FAIL;1.0;1.2"
 ```
 
+## 🛡️ sets.yml
+This file stores Item Sets and their bonuses.
+
+```yaml
+sets:
+  # Example Set: Warrior's Gear
+  # Combined items: Helmet, Chestplate, Sword, Boots
+  warrior_set:
+    display_name: "&cWarrior Set"
+    
+    # List of BuffedItem IDs in this set
+    items:
+      - warrior_helmet
+      - warrior_chestplate
+      - warrior_sword
+      - warrior_boots
+
+    # Bonuses based on equipped count
+    bonuses:
+      # 2 Piece Bonus
+      2:
+        potion_effects:
+          - INCREASE_DAMAGE;1 # Strength I
+        attributes:
+          - GENERIC_MAX_HEALTH;ADD_NUMBER;2.0 # +1 Heart
+      
+      # 4 Piece Bonus
+      4:
+        potion_effects:
+          - REGENERATION;1
+          - DAMAGE_RESISTANCE;1
+```
+
 ## 🔨 upgrades.yml
 
 This file stores all Upgrade Recipes and station settings.
@@ -223,5 +256,4 @@ upgrades:
       - type: EXPERIENCE
         amount: 500
 ```
-
 
