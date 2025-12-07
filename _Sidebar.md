@@ -1,6 +1,6 @@
 ## General
 * [Home](Home)
-* [Commands & Permissions](Commands-and-Permissions)
+* [Commands & Permissions](Commands-and-Permissions.md)
 * [Configuration](Configuration)
 * [Integrations & API](Integrations-and-API)
 
