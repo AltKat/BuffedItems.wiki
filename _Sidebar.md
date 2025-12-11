@@ -13,5 +13,6 @@
 
 ## Systems
 * [Item Sets](Item-Sets)
+* [Custom Crafting](Custom-Crafting)
 * [Cost System](Cost-System)
 * [Upgrade System](Upgrade-System)

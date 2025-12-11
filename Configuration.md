@@ -193,6 +193,15 @@ items:
 ## 🛡️ sets.yml
 This file stores Item Sets and their bonuses.
 
+Global Settings:
+```yaml
+settings:
+  # Enable or disable the entire Item Set system.
+  # If false, set bonuses will not be calculated and the menu will be inaccessible.
+  enabled: true
+```
+
+Sets Structure:
 ```yaml
 sets:
   # Example Set: Warrior's Gear
@@ -230,8 +239,10 @@ This file stores all Upgrade Recipes and station settings.
 Global Settings:
 ```yaml
 settings:
+  # Enable or disable the Upgrade system.
+  enabled: true
   # Should the "Browse All Recipes" button appear in the Upgrade Station?
-  # Set to 'false' if you want recipes to be secret.
+  # Players can click this to see a list of all available upgrades.
   browser-button: true
 ```
 Recipe Structure:
@@ -257,3 +268,40 @@ upgrades:
         amount: 500
 ```
 
+## 📜 recipes.yml
+
+Stores Custom Crafting recipes (Workbench).
+
+```yaml
+settings:
+  # Enable or disable the Custom Crafting system.
+  enabled: true
+  # Should custom recipes be registered to the vanilla Recipe Book (Green Book)?
+  # true:  Recipes are added to the book. Players can click to autofill.
+  #        (Note: Visual limitation causes ingredients to show as '1' amount in book).
+  # false: Recipes are HIDDEN from the book but still work perfectly.
+  #        Useful to avoid visual confusion or for secret recipes.
+  register-to-book: true
+
+recipes:
+  # Example Recipe: Crafting the Elemental Staff
+  # Pattern: Emerald on top of two Blaze Rods
+  elemental_staff_craft:
+    result:
+      item: "elemental_staff"
+      amount: 1
+    shape:
+      - ' B '
+      - ' E '
+      - ' H '
+    ingredients:
+      B:
+        type: MATERIAL
+        value: EMERALD
+      E:
+        type: MATERIAL
+        value: BLAZE_ROD
+      H:
+        type: MATERIAL
+        value: BLAZE_ROD
+```

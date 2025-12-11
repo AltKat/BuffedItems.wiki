@@ -16,6 +16,7 @@ BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and 
         * **Hands:** `MAIN_HAND`, `OFF_HAND`
         * **Armor:** `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`
         * **Global:** `INVENTORY` (Applies if the item is anywhere in your inventory!)
+    * **Dynamic vs Static Modes:** Choose between performance-heavy NBT attributes or permission-based dynamic application.
 
 * **⚡ Active Abilities & Scripting:**
     * Turn items into functional tools or spells with **Right-Click** actions.

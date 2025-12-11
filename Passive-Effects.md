@@ -20,6 +20,19 @@ When you add an effect to an item, you must choose **WHERE** the item needs to b
 
 ---
 
+## ⚙️ Attribute Modes (Performance vs Features)
+
+In the Passive Effects menu (Slot 8 - Gold/Iron Block), you can toggle between two modes for Attributes.
+
+| Mode | Description | Pros & Cons |
+| :--- | :--- | :--- |
+| **STATIC (Iron)** | Uses vanilla NBT tags to apply attributes directly to the item. | ✅ **Zero Latency:** Handled by the client/server natively.<br>✅ **Universal:** Works on NPCs, Armor Stands, and Zombies.<br>❌ **No Permissions:** Anyone holding the item gets the stats. |
+| **DYNAMIC (Gold)** | The plugin manages attributes via a background task. | ✅ **Permissions:** Supports `passive_permission`. Only players with the perm get stats.<br>✅ **Smart Logic:** Advanced handling for complex conditions.<br>❌ **Real Players Only:** Won't apply to mobs/NPCs.<br>❌ **Slight Delay:** Updates on a fast timer tick. |
+
+> **Recommendation:** Use **STATIC** for weapons/armor unless you specifically need to restrict stats based on permissions (VIP items). Use **DYNAMIC** for complex talismans or permission-locked gear.
+
+---
+
 ## 🧪 Potion Effects
 
 You can apply any vanilla potion effect permanently. The plugin uses a smart refresh system (checking duration every few seconds) to ensure the effect never runs out and doesn't flicker on the screen.
@@ -61,8 +74,6 @@ When adding an attribute, you must select an **Operation** to determine how the 
 
 ## 🛡️ Smart Stacking Logic
 
-BuffedItems uses a deterministic UUID system to manage attribute stacking. This prevents exploits while allowing fair progression.
-
 ### 1. Same Item = No Stack
 If a player has two copies of the **exact same item** (same Item ID) in their inventory, the effects **WILL NOT** stack.
 * *Scenario:* Player has 2x "Warrior Ring" (+10 Health).
@@ -72,17 +83,3 @@ If a player has two copies of the **exact same item** (same Item ID) in their in
 If a player has two **different items** (different Item IDs), the effects **WILL** stack.
 * *Scenario:* Player has 1x "Warrior Ring" (+10 Health) and 1x "Berserker Amulet" (+10 Health).
 * *Result:* Player gains **+20 Health** total.
-
-> **Technical Detail:** The UUID for the attribute modifier is generated using the formula: `UUID("buffeditems." + ItemID + "." + Slot + "." + AttributeName)`. This ensures uniqueness per item definition.
-
----
-
-## 🎮 How to Add Passive Effects (In-Game)
-
-1.  Open the editor: `/bi menu`.
-2.  Edit your item and click **Chest Minecart** (`Passive Effects`).
-3.  **Select a Slot** (e.g., click Iron Chestplate for `CHESTPLATE` or Chest for `INVENTORY`).
-4.  Choose the type:
-    * **Potion** (Potion Icon)
-    * **Attribute** (Iron Sword Icon)
-5.  Click **Anvil** (`Add New`) and follow the chat instructions to enter the Level or Amount.

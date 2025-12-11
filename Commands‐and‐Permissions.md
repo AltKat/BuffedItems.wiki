@@ -13,15 +13,17 @@ You can also use the shorter aliases:
 
 ## 📜 Command List
 
-| Command | Description | Permission |
-| :--- | :--- | :--- |
-| `/bi menu` | Opens the main **GUI Editor**. This is where you create and edit items. | `buffeditems.command.menu` |
-| `/bi give <player> <item> [amount]` | Gives a custom item to a specific player. | `buffeditems.command.give` |
+| Command | Description                                                                                                        | Permission |
+| :--- |:-------------------------------------------------------------------------------------------------------------------| :--- |
+| `/bi menu` | Opens the main **GUI Editor**. This is where you create and edit items.                                            | `buffeditems.command.menu` |
+| `/bi give <player> <item> [amount]` | Gives a custom item to a specific player.                                                                          | `buffeditems.command.give` |
 | `/bi list` | Lists all loaded items. Shows a **green check (✓)** for valid items and a **red cross (✗)** for items with errors. | `buffeditems.command.list` |
-| `/bi upgrade` | Opens the **Upgrade Station** menu manually. Useful for allowing players to access upgrades remotely. | `buffeditems.command.upgrade` |
-| `/bi reload` | Reloads `config.yml`, `items.yml`, and `upgrades.yml` from the disk. Use this if you edited files manually. | `buffeditems.command.reload` |
-| `/bi update` | Checks GitHub for the latest version of the plugin. | `buffeditems.command.update` |
-| `/bi wiki` | Prints the link to this Wiki in the chat. | `buffeditems.command.wiki` |
+| `/bi upgrade` | Opens the **Upgrade Station** menu manually. Useful for allowing players to access upgrades remotely.              | `buffeditems.command.upgrade` |
+| `/bi recipes` | Opens a public menu showing all custom crafting recipes available on the server.                                   | `buffeditems.command.recipes` |
+| `/bi sets` | Opens a public menu listing all Item Sets and their bonuses.                                                       | `buffeditems.command.sets` |
+| `/bi reload` | Reloads all configuration files from the disk.                                                                     | `buffeditems.command.reload` |
+| `/bi update` | Checks GitHub for the latest version of the plugin.                                                                | `buffeditems.command.update` |
+| `/bi wiki` | Prints the link to this Wiki in the chat.                                                                          | `buffeditems.command.wiki` |
 
 ---
 
@@ -60,9 +62,4 @@ This allows you to create items that everyone can hold, but only VIPs can use ac
 * **Behavior:**
     * If set to a permission (e.g., `sword.stats`), the player **MUST** have this specific permission to receive the stats (Health, Speed, etc.).
     * If set to `NONE` (default), it inherits the **Main Permission**.
-* **Use Case:** A player can use the item's ability, but the stats (e.g., +Health) only apply if they have the VIP rank.
-
-### 📝 Logic Summary
-1. Does the specific mode (Active/Passive) have a permission set?
-    * **YES:** Check that permission. (Ignore Main Permission).
-    * **NO:** Check the **Main Permission**.
+* **Important:** Passive permissions are strictly enforced when **Attribute Mode** is set to `DYNAMIC`. In `STATIC` mode, attributes are NBT-based and apply to anyone holding the item (ignoring permissions).
