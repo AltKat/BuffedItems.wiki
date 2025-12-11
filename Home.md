@@ -17,53 +17,53 @@ BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and 
         * **Armor:** `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`
         * **Global:** `INVENTORY` (Applies if the item is anywhere in your inventory!)
     * **Dynamic vs Static Modes:** Choose between performance-heavy NBT attributes or permission-based dynamic application.
-<br></br>
+---
 * **⚡ Active Abilities & Scripting:**
     * Turn items into functional tools or spells with **Right-Click** actions.
     * **Advanced Scripting:** Use logic prefixes like `[delay]`, `[chance]`, and `[else]` to create complex mechanics (e.g., RNG-based gambling items or spells that can backfire).
     * **Visual Feedback:** Built-in Cooldowns with BossBar, ActionBar, and Title indicators.
-<br></br>
+---
 * **🆕 Item Set Bonuses:**
     * Create RPG-style armor sets by grouping your custom items.
     * **Tiered Bonuses:** Grant effects based on how many pieces the player has equipped (e.g., "2 Pieces: Speed I", "4 Pieces: +10 Health").
     * **Smart Detection:** Automatically distinguishes between armor (must be worn) and tools (must be held).
-<br></br>
+---
 * **🔨 Custom Crafting System:**
     * Create custom shaped recipes (3x3) for your items directly in-game.
     * **Advanced Ingredients:** Supports Vanilla materials, other BuffedItems, and **Exact NBT** items (Base64).
     * **Recipe Book:** Automatically registers your custom recipes to the vanilla green Recipe Book for easy crafting.
-<br></br>
+---
 * **🔄 Live Item Updates:**
     * Never worry about "legacy" items breaking your game.
     * If you edit an item (e.g., nerf damage or change lore), all existing items in players' inventories will **automatically update** to the new stats the moment they are used or clicked.
-<br></br>
+---
 * **🔋 Smart Usage Limits (Custom Durability):**
     * Create items with a specific number of uses independent of vanilla durability.
     * **Depletion Actions:** Configure what happens when an item runs out of uses:
         * **DESTROY:** The item disappears.
         * **DISABLE:** The item remains but its ability stops working.
         * **TRANSFORM:** The item morphs into another item (e.g., *Charged Staff* -> *Empty Staff*).
-<br></br>
+---
 * **🔐 3-Layer Permission System:**
     * Control exactly who can use what.
     * **Main Permission:** Required to hold/benefit from the item.
     * **Active Permission:** Required specifically for the Right-Click ability.
     * **Passive Permission:** Required specifically to gain the passive stats/effects.
-<br></br>
+---
 * **💎 Cost & Requirement System:**
     * Set strict requirements to use items or upgrades.
     * Supports: **Money (Vault)**, **CoinsEngine**, **Experience**, **Levels**, **Health**, **Hunger**, **Vanilla Items**, and **Custom BuffedItems**.
-<br></br>
+---
 * **🆙 Upgrade Station:**
     * Create progression paths (e.g., *Iron Sword Lvl 1* -> *Iron Sword Lvl 2*).
     * Configure **Success Rates** and **Risk Factors** (Lose item on fail, keep item but lose ingredients, etc.).
-<br></br>
+---
 * **🚩 Item Flags & Protections:**
     * **Soulbound:** Keep items on death (`PREVENT_DEATH_DROP`).
     * **Cursed:** Items vanish permanently on death (`LOST_ON_DEATH`).
     * **Restrictions:** Prevent dropping, placing, crafting, or modifying items in Anvils/Smithing Tables.
     * **Visuals:** Hide specific vanilla tooltips like Armor Trims, Attributes, or Enchants.
-<br></br>
+---
 * **🎨 Customization:**
     * Full **HEX Color** support for names and lore (`&#RRGGBB`).
     * **Custom Model Data** support (Native support for **ItemsAdder** and **Nexo** IDs).
