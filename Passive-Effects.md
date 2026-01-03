@@ -72,6 +72,17 @@ When adding an attribute, you must select an **Operation** to determine how the 
 
 ---
 
+## ✨ Visual Effects
+
+You can add stunning visual effects to your items that activate when worn or held.
+*   **Particles:** Auras, Wings, Trails.
+*   **Sounds:** Equip sounds.
+*   **Screen:** Boss Bars, Titles, Action Bars.
+
+👉 **[Read the full Visuals & Particles Guide here](Visuals-and-Particles)**
+
+---
+
 ## 🛡️ Smart Stacking Logic
 
 ### 1. Same Item = No Stack

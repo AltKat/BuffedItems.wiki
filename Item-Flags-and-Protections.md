@@ -41,10 +41,14 @@ Prevent players from modifying your custom items in vanilla workstations.
 
 | Flag | Station Blocked |
 | :--- | :--- |
-| **PREVENT_CRAFTING_USE** | Cannot be used as an ingredient in a **Crafting Table**. |
 | **PREVENT_ANVIL_USE** | Cannot be renamed, repaired, or combined in an **Anvil**. |
 | **PREVENT_ENCHANT_TABLE** | Cannot be enchanted in an **Enchanting Table**. |
 | **PREVENT_SMITHING_USE** | Cannot be upgraded or trimmed in a **Smithing Table**. |
+
+### 🌍 Global Protections
+Some protections are always active to prevent exploits and cannot be disabled:
+*   **Grindstone:** All BuffedItems are **automatically blocked** from being placed in a Grindstone to prevent accidental disenchanting or item loss.
+*   **Ender Chests:** `PREVENT_DROP` does **NOT** block placing items in Ender Chests (as they are part of the player's personal storage).
 
 ---
 
@@ -61,6 +65,6 @@ These flags hide standard vanilla text from the item's tooltip (lore). This crea
 | **HIDE_DESTROYS** | The `Can Destroy:` block list (Adventure Mode). |
 | **HIDE_PLACED_ON** | The `Can Be Placed On:` block list (Adventure Mode). |
 | **HIDE_ADDITIONAL_TOOLTIP** | Extra info on specific items (Potion effects, Map IDs, Firework stars). |
-| **HIDE_DYE** | The `Dyed` tag on leather armor. |
+| **HIDE_DYE** | Hides the **'Dyed'** tag and **'Color:'** hex information on leather armor. |
 
 > **Pro Tip:** If you add custom Passive Attributes (like +Health), it is highly recommended to enable **HIDE_ATTRIBUTES**. Otherwise, the item will show both your custom lore AND the vanilla attribute text, which looks messy.

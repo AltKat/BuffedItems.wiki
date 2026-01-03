@@ -33,6 +33,30 @@ You can require players to pay money or custom currencies to use items or upgrad
 
 ---
 
+## ⚔️ AuraSkills Integration
+
+BuffedItems provides native, deep integration with [AuraSkills](https://www.spigotmc.org/resources/auraskills-formerly-aurelium-skills.81069/) (formerly Aurelium Skills).
+
+### 1. Real Stat Mapping
+When you add Vanilla Attributes to an item, the plugin automatically detects if AuraSkills is present and maps them to the correct Custom Stat. This ensures your items appear correctly in the `/skills stats` menu and respect AuraSkills' scaling logic.
+
+| Vanilla Attribute | Mapped to AuraSkills Stat |
+| :--- | :--- |
+| `GENERIC_MAX_HEALTH` | **Health** (HP) |
+| `GENERIC_ATTACK_DAMAGE` | **Strength** |
+| `GENERIC_MOVEMENT_SPEED` | **Speed** |
+| `GENERIC_LUCK` | **Luck** |
+| `GENERIC_ARMOR_TOUGHNESS` | **Toughness** |
+
+*Note: All other attributes (like Knockback Resistance) are applied as standard vanilla modifiers.*
+
+### 2. Mana Costs
+You can require players to spend **AuraSkills Mana** to use Active Abilities or craft Upgrades.
+*   **Cost Type:** `AURASKILLS_MANA`
+*   See the [Cost System](Cost-System) page for details.
+
+---
+
 ## 🎨 Resource Pack Plugins (ItemsAdder & Nexo)
 
 BuffedItems has **native support** for custom textured items from ItemsAdder and Nexo. You do not need to manually look up integer IDs.

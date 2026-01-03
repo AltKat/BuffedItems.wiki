@@ -25,28 +25,55 @@ show-potion-icons: true
 messages:
   prefix: "&#FFD700[&#FF6347BuffedItems&#FFD700] "
   
+  # Give command feedback
+  give-success-receiver: "&#00FF00You have received &#FFD700{amount}x &#00FF00{item_name}&#00FF00."
+
   # Protection Messages
+  protection-prevent-interact: "&#FF0000You cannot use this special item."
+  protection-prevent-placement: "&#FF0000You cannot place this special item."
+  protection-prevent-placement-entity: "&#FF0000You cannot place this special entity item."
+  protection-prevent-placement-block: "&#FF0000You cannot place this special block."
+  protection-prevent-enchant-table: "&#FF0000You cannot enchant this special item."
   protection-prevent-drop: "&#FF0000You cannot drop this item."
-  protection-prevent-place: "&#FF0000You cannot place this."
-  # ... and many more protection messages.
+  protection-prevent-anvil-use: "&#FF0000This special item cannot be used in an anvil."
+  protection-prevent-container-store: "&#FF0000You cannot store this special item in a container."
+  protection-prevent-itemframe-store: "&#FF0000You cannot place this special item in an item frame."
+  protection-prevent-consume: "&#FF0000You cannot consume this item."
+  protection-prevent-use-no-permission: "&#FF0000You do not have permission to use this item."
+  protection-lost-on-death: "&#FF0000Your buffed item got lost because you have died."
   
-  # Upgrade Messages
+  # Upgrade System
   upgrade-success: "&aUpgrade Successful!"
-  upgrade-failure-lose-everything: "&cUpgrade Failed! Item lost."
+  upgrade-failure-lose-everything: "&cUpgrade Failed! Item and ingredients lost."
+  upgrade-failure-keep-base: "&eUpgrade Failed! Ingredients lost, but item kept."
+  upgrade-failure-keep-everything: "&bUpgrade Failed! Nothing was lost."
 ```
-### 3.Active Item Globals
-*These settings define the default visuals and sounds for Active Abilities.*
+### 3. Active Item Globals
+*These settings define the default visuals, messages, and sounds **specifically for Cooldowns**.*
+*Note: New visual features (Particles, Cast Visuals) are configured per-item in the editor.*
 ```yaml
 active-items:
   visuals:
-    chat: true        # Default: Send chat message on cooldown?
-    title: true       # Default: Show title on cooldown?
-    action-bar: true  # Default: Show action bar?
-    boss-bar: true    # Default: Show boss bar?
+    chat: true        # Send a chat message when clicked during cooldown.
+    title: true       # Show a big title on screen when clicked during cooldown.
+    action-bar: true  # Show a countdown on the action bar.
+    boss-bar: true    # Show a progress bar at the top of the screen.
 
   boss-bar-settings:
     color: "RED"      # Default BossBar color
     style: "SOLID"    # Default BossBar style
+
+  messages:
+    cooldown-chat: "&cYou must wait &e{time}s &cbefore using this item again."
+    cooldown-title: "&cOn Cooldown!"
+    cooldown-subtitle: "&e{time}s &7remaining."
+    cooldown-action-bar: "&fCooldown: &e{time}s"
+    cooldown-boss-bar: "&c&lCooldown: &e{time}s"
+    usage-limit-lore: "&7Remaining Uses: &e{remaining_uses}&7/&6{total_uses}"
+    usage-limit-depleted-lore: "&cItem Depleted - No Uses Left"
+    usage-limit-depleted-message: "&cThis item is depleted! You can't use its ability anymore."
+    usage-limit-depletion-notification: "&cYour item has run out of charges!"
+    usage-limit-depletion-transform: "&eYour item transformed!"
 
   sounds:
     success: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
@@ -59,135 +86,127 @@ active-items:
 ## ⚔️ items.yml
 
 This is the database where all your custom items are stored.
-- **Recommendation**: Use /bi menu to edit items. Manual editing is prone to YAML formatting errors.
+- **Recommendation**: Use `/bi menu` to edit items. Manual editing is prone to YAML formatting errors.
 
-Structure Example:
+### Structure Example (v1.7.0+)
+
 ```yaml
 items:
-  # UNIQUE ITEM ID (Use this in /bi give)
-  god_slayer_sword:
-    # BASIC SETTINGS
-    display_name: "&#FF0000Human Slayer"
-    material: NETHERITE_SWORD
-    lore:
-      - "&7A sword forged in chaos."
-      - "&7"
-      - "&eRight-Click to unleash power!"
-    glow: true
+  # 1. PASSIVE ARMOR EXAMPLE (With Visuals)
+  phantom_kings_breastplate:
+    material: LEATHER_CHESTPLATE
+    # Hex Color for Leather Armor
+    color: '#0A0E14'
+    display:
+      name: "&#9932CCPhantom King's Breastplate"
+      lore:
+        - ''
+        - '&7A relic from the fallen kingdom.'
+        - '&7Bound to the soul of its wearer.'
+        - ''
+        - '&3&lPASSIVE AURA:'
+        - '&7- &fResistance II'
+        - '&7- &bSpeed I'
+      glow: true
     
-    # CUSTOM MODEL DATA (For Resource Packs)
-    # Supports: Integer (1001), 'itemsadder:item_id', or 'nexo:item_id'
-    custom-model-data: 1005
-
-    # PERMISSIONS
-    # permission: Required to use the item at all.
-    # active_permission: Override required specifically for Right-Click ability.
-    # passive_permission: Override required specifically for Passive Stats.
-    permission: "my.server.humanslayer"
-    active_permission: "my.server.humanslayer.active"
-    passive_permission: "NONE"
-
-    # ENCHANTMENTS
-    # Format: NAME;LEVEL
-    enchantments:
-      - "SHARPNESS;10"
-      - "UNBREAKING;5"
-
-    # ITEM FLAGS (Protections & Visuals)
-    # Set to 'true' to enable the flag.
+    # FLAGS (Appearance & Protection)
     flags:
-      UNBREAKABLE: true             # Item never breaks
-      PREVENT_DROP: true            # Cannot drop (Q) or store in chests
-      PREVENT_DEATH_DROP: false     # If true, keeps item on death
-      LOST_ON_DEATH: false          # If true, item is DELETED on death
-      PREVENT_CRAFTING_USE: true    # Cannot use in crafting grid
-      PREVENT_ANVIL_USE: true       # Cannot use in Anvil
-      PREVENT_ENCHANT_TABLE: true   # Cannot use in Enchanting Table
-      PREVENT_SMITHING_USE: true    # Cannot use in Smithing Table
-      PREVENT_PLACEMENT: true       # Cannot place (for blocks)
-      PREVENT_INTERACT: false       # Prevents vanilla right-click interactions
-      PREVENT_CONSUME: false        # Prevents eating/drinking
-      HIDE_ATTRIBUTES: true         # Hides vanilla "+7 Attack Damage" text
-      HIDE_ENCHANTS: true           # Hides enchantment list
-      HIDE_UNBREAKABLE: true        # Hides "Unbreakable" text
-      HIDE_ADDITIONAL_TOOLTIP: true # Hides potion/map details
+      HIDE_ENCHANTS: true
+      HIDE_DYE: true          # Hides "Dyed" and Hex Color info
+      HIDE_ATTRIBUTES: true   # Hides vanilla armor stats
+      PREVENT_DROP: true      # Soulbound-like protection
 
-    # --- PASSIVE EFFECTS ---
-    # Permanent stats based on where the item is held/worn.
-    # Slots: MAIN_HAND, OFF_HAND, HELMET, CHESTPLATE, LEGGINGS, BOOTS, INVENTORY
-    effects:
-      MAIN_HAND:
-        potion_effects:
-          - "SPEED;2"               # Effect;Level
-        attributes:
-          - "GENERIC_ATTACK_DAMAGE;ADD_NUMBER;15.0"  # Attribute;Operation;Amount
-      INVENTORY:
-        attributes:
-          - "GENERIC_MAX_HEALTH;ADD_NUMBER;4.0"      # +2 Hearts just for having it
+    # PASSIVE EFFECTS (Stats & Potions)
+    passive_effects:
+      attribute_mode: STATIC
+      slots:
+        CHESTPLATE:
+          potion_effects:
+            - RESISTANCE;2
+            - SPEED;1
+            - NIGHT_VISION;1
+          attributes:
+            - GENERIC_ARMOR;ADD_NUMBER;12.0
+            - GENERIC_ARMOR_TOUGHNESS;ADD_NUMBER;5.0
 
-    # ACTIVE ABILITIES (Right-Click)
-    active-mode:
+      # VISUALS (New in v1.7.0)
+      visuals:
+        # Boss Bar shown while wearing
+        boss-bar:
+          enabled: true
+          mode: CONTINUOUS
+          title: '&#9932CCPhantom King''s Protection'
+          color: PURPLE
+          style: SEGMENTED_6
+        
+        # Action Bar message
+        action-bar:
+          enabled: true
+          mode: CONTINUOUS
+          message: '&5The spirits guard you...'
+          delay: 100
+        
+        # Particles (Aura)
+        particles:
+          - type: SOUL_FIRE_FLAME
+            mode: CONTINUOUS
+            shape: HELIX
+            count: 2
+            radius: 0.9
+          - type: FLASH
+            mode: ON_EQUIP
+            shape: BURST
+            count: 1
+        
+        # Sound on Equip
+        sound:
+          sound: ENTITY_WITHER_SPAWN;0.4;0.5
+          enabled: true
+
+  # 2. ACTIVE ITEM EXAMPLE (Scroll/Wand)
+  identify_scroll:
+    material: PAPER
+    display:
+      name: '&bIdentify Scroll'
+      lore:
+        - '&7Right-Click to identify items.'
+        - '&cCost: $500'
+      glow: true
+    
+    active_ability:
       enabled: true
-      cooldown: 30                  # Seconds
-      duration: 10                  # Seconds (For active effects below)
-
-      # USAGE LIMIT (Custom Durability)
-      usage-limit:
-        max-usage: 50               # Total uses (-1 for unlimited)
-        action: TRANSFORM           # Options: DESTROY, DISABLE, TRANSFORM
-        transform-item: "empty_sword" # Required if action is TRANSFORM
-        commands:                   # Run when depleted
-          - "[sound] ENTITY_ITEM_BREAK;1;1"
+      cooldown: 0
       
-      # COMMANDS
-      # Supports prefixes: [console], [chance:X], [delay:X], [else]
-      commands:
-        - "[console] effect give %player% strength 1 10"
-        - "[delay:20] [message] &cYou feel powerful!"
-      
-      # USAGE COSTS
+      # Requirements to use
       costs:
         - type: MONEY
           amount: 500.0
-          message: "&cYou need ${amount}!"
-        - type: HEALTH
-          amount: 2.0
-        - type: ITEM
-          material: DIAMOND
-          amount: 1
-        - type: BUFFED_ITEM
-          item_id: orb_of_elements
-          amount: 3
+          message: '&cYou need $500 to use this!'
 
-      # ACTIVE EFFECTS (Temporary, lasts for 'duration')
-      effects:
-        potion_effects:
-          - "REGENERATION;2"
-        attributes:
-          - "GENERIC_MOVEMENT_SPEED;ADD_SCALAR;0.5"
+      # What happens when clicked
+      actions:
+        commands:
+          # [chance], [console], [delay], and [else] logic
+          - '[delay:70] [chance:50] [console] give %player% diamond_sword 1 ;; [title] &aSUCCESS!|&7Item Identified.'
+          - '[else][title] &cFAILED!|&7The scroll crumbled to dust.'
 
-      # VISUALS (Override global settings)
+      # Visual feedback during cast
       visuals:
-        chat: true
-        title: true
-        action-bar: true
-        boss-bar: true
-        boss-bar-color: "BLUE"
-        boss-bar-style: "SEGMENTED_10"
-        messages:
-          cooldown-chat: "&cNot yet! Wait {time}s"
-          cooldown-title: "&cCOOLDOWN"
-          cooldown-subtitle: "&7Wait {time}s"
-          cooldown-action-bar: "&eReady in: {time}s"
-          cooldown-boss-bar: "&bRecharging... {time}s"
+        cast:
+          sound:
+            sound: BLOCK_NOTE_BLOCK_PLING;2.0;2.0
+            enabled: true
+            delay: 70
+          particles:
+            - type: WITCH
+              shape: BURST
+              count: 40
 
-      # SOUNDS (Format: NAME;VOL;PITCH)
-      sounds:
-        success: "ENTITY_LIGHTNING_BOLT_THUNDER;1.0;1.0"
-        cooldown: "BLOCK_FIRE_EXTINGUISH;1.0;1.0"
-        cost-fail: "ENTITY_VILLAGER_NO;1.0;1.0"
-        depletion: "ENTITY_ITEM_BREAK;1.0;1.0"
-        depleted-try: "BLOCK_DISPENSER_FAIL;1.0;1.2"
+      # Usage Limit (Consumable)
+      usage:
+        limit: 1
+        action: DESTROY
+        depletion_sound: NONE
 ```
 
 ## 🛡️ sets.yml

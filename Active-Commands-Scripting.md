@@ -25,6 +25,19 @@ Add these tags to the start of any command line to change how it works.
 
 ---
 
+## ⚡ Internal Command Tags
+
+These tags allow you to perform plugin-specific actions without using heavy vanilla commands. They are much faster and support colors natively.
+
+| Tag | Description | Example |
+| :--- | :--- | :--- |
+| **`[message]`** or **`[msg]`** | Sends a private chat message to the player. | `[message] &aYou used a magic item!` |
+| **`[actionbar]`** or **`[ab]`** | Sends a message above the player's hotbar. | `[ab] &eRecharging...` |
+| **`[title]`** | Displays a title and optional subtitle (use `\|` to separate). | `[title] &6Level Up!\|&eYou are now stronger.` |
+| **`[sound]`** | Plays a sound at the player's location. Format: `SOUND;VOL;PITCH` | `[sound] ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.2` |
+
+---
+
 ## 🔀 The "Else" Logic (Success vs Failure)
 
 BuffedItems executes commands from top to bottom. The plugin "remembers" if the last command was successful or failed.

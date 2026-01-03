@@ -49,6 +49,7 @@ The item shown at the top center is a **real-time preview** of your custom item 
 | 📖 **Book** | **Lore** | Add or edit the item's description text. Supports pagination for long descriptions. |
 | 📄 **Paper** | **Permissions** | Configure the 3-Layer Permission System (Main, Active, Passive). |
 | 🛡️ **Armor Stand** | **Model Data** | Set **Custom Model Data** for resource packs. (See below). |
+| 🎨 **Cyan Dye** | **Armor Color** | *(Leather Armor Only)* Set the dye color using **Hex Codes** (e.g., `#FF0000`). |
 
 ### 🔧 Toggles & Sub-Menus
 

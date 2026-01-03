@@ -18,6 +18,12 @@ BuffedItems allows you to take any vanilla item (sword, armor, stick, etc.) and 
         * **Global:** `INVENTORY` (Applies if the item is anywhere in your inventory!)
     * **Dynamic vs Static Modes:** Choose between performance-heavy NBT attributes or permission-based dynamic application.
 <br></br>
+* **🎨 Advanced Visuals Engine:**
+    * **New in v1.7.0!** Bring items to life with the built-in Particle Engine.
+    * **Shapes:** Helix, Vortex, Wings, Sphere, Burst, and more.
+    * **Triggers:** Play effects when casting abilities OR passively while wearing/holding the item.
+    * **Full Control:** Customize colors, offsets, delays, and durations entirely in-game.
+<br></br>
 * **⚡ Active Abilities & Scripting:**
     * Turn items into functional tools or spells with **Right-Click** actions.
     * **Advanced Scripting:** Use logic prefixes like `[delay]`, `[chance]`, and `[else]` to create complex mechanics (e.g., RNG-based gambling items or spells that can backfire).

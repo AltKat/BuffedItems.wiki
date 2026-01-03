@@ -95,6 +95,11 @@ By default, BuffedItems registers your custom recipes to the vanilla **Recipe Bo
       >     * *Example:* If you set a recipe to require **10 Diamonds**, the book will show **1 Diamond**. However, the crafting will correctly **FAIL** if the player puts less than 10.
 > 2.  **Permission Visibility:** If you set a `permission` for a recipe, the recipe will **still appear** in the Recipe Book for everyone. However, players without the permission will **not be able to craft it** (the result slot will be empty).
 
+### 🤖 Auto-Crafter (1.21+) Restriction
+For safety and balancing reasons, the vanilla **Crafter** block is **COMPLETELY BLOCKED** for custom recipes.
+
+* **BuffedItems as Ingredients:** If any ingredient in the Crafter's grid is a BuffedItem, the craft will be cancelled.
+
 ---
 
 ## 📝 Configuration Example

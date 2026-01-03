@@ -26,6 +26,7 @@ Below is the complete list of requirements you can enforce.
 | :--- | :--- | :--- | :--- |
 | **MONEY** | Withdraws money from the player's balance. | `500` (Amount) | **Vault** + Economy Plugin |
 | **COINSENGINE** | Withdraws a specific custom currency. | `100;mob_coins` (Amount;CurrencyID) | **CoinsEngine** Plugin |
+| **AURASKILLS_MANA** | Withdraws **Mana** from the player. | `50` (Amount) | **AuraSkills** Plugin |
 | **ITEM** | Requires a specific **Vanilla Item**. | `5;DIAMOND` (Amount;Material) | None |
 | **BUFFED_ITEM** | Requires another **Custom BuffedItem**. | `1;magic_stone` (Amount;ItemID) | None |
 | **EXPERIENCE** | Takes raw **XP Points**. | `100` (Points) | None |
@@ -35,6 +36,7 @@ Below is the complete list of requirements you can enforce.
 
 ### 💡 Specific Details
 
+* **Vanilla Item Safety:** When using the **ITEM** cost, the plugin will **ONLY** consume "pure" vanilla items. If an item has custom names, lore, or NBT data (like other BuffedItems), it will be ignored to prevent accidental loss of valuable gear.
 * **Buffed Item Cost:** This checks the specialized `buffeditem_id` NBT tag. Players cannot bypass this by renaming a vanilla item.
 * **Health Safety:** The plugin performs a "Safe Check" for health costs. If paying the health cost would kill the player, the action is blocked instead of killing them.
 * **CoinsEngine Default:** If you just type a number for `COINSENGINE` without a currency ID, it defaults to the main currency (`coins`).

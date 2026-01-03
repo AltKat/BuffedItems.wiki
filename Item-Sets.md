@@ -17,6 +17,8 @@ You can create and configure sets entirely through the GUI.
 ### 1. Defining a Set
 A set is a collection of **BuffedItem IDs**. You can group any items together (e.g., a Helmet, a Sword, and a Talisman).
 
+> **⚠️ Single Set Rule:** An item can only belong to **one** set at a time. If you try to assign the same Item ID to multiple sets, the plugin will report a configuration error.
+
 * **Display Name:** The friendly name of the set (e.g., *"Paladin's Oath"*).
 * **Items:** The specific custom items that belong to this set.
 

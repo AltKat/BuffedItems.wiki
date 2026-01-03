@@ -55,6 +55,8 @@ The plugin automatically updates the item's lore to show remaining uses.
 
 When an item is on cooldown, the player needs to know when it will be ready. You can toggle these indicators in the **Visual Settings** menu (`Painting` icon).
 
+> **New in v1.7.0:** You can now configure advanced Particles and Sounds! Check out the **[Visuals and Particles](Visuals-and-Particles)** page.
+
 | Visual | Description |
 | :--- | :--- |
 | **💬 Chat** | Sends a message: *"You must wait X seconds."* |

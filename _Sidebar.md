@@ -9,6 +9,7 @@
 * [Item Flags & Protections](Item-Flags-and-Protections)
 * [Passive Effects](Passive-Effects)
 * [Active Abilities](Active-Abilities)
+* [Visuals and Particles](Visuals-and-Particles)
 * [Scripting & Commands](Active-Commands-Scripting)
 
 ## Systems
